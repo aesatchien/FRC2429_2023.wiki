@@ -6,7 +6,7 @@ Welcome to the official GitHub Wiki for First Robotics Competition Team 2429, th
 
 [Getting Started With Programming 2429 Robots](github.com/aesatchien/FRC2429_2023/wiki/getting)
 
-[2429's Codebase](github.com/aesatchien/2429's-Codebase)
+[2429's Codebase](github.com/aesatchien/FRC2429_2023/wiki//2429's-Codebase)
 
 [2429's Rules and Conventions](github.com/aesatchien/FRC2429_2023)
 
