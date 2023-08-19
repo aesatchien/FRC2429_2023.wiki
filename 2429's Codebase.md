@@ -37,7 +37,7 @@ A command usually overrides several methods from the `commands2.commandBase` cla
 
 Each of these methods are useful for different tasks. For example, if we wrote a command to shoot a ball with flywheels, we could set the flywheel's desired speed in `initialize()`, aim the robot while `execute()` is being called, and have `isFinished()` return `True` if we're aimed at our target. Then, once we're aimed, the scheduler will call `end()`, which could push the ball into the flywheels.
 
-We have a command template that you should use when writing a new command. It's located in [`robot/main/commands/\_command_template.py.`](https://github.com/aesatchien/FRC2429_2023/tree/main/robot/commands/_command_template.py) Notice that a Drive subsystem is passed to its constructor. You should pass subsystems as parameters of the constructor, like in the template, and not access them as attributes of `robotcontainer`.
+We have a command template that you should use when writing a new command. It's located in [`robot/main/commands/_command_template.py.`](https://github.com/aesatchien/FRC2429_2023/tree/main/robot/commands/_command_template.py) Notice that a Drive subsystem is passed to its constructor. You should pass subsystems as parameters of the constructor, like in the template, and not access them as attributes of `robotcontainer`.
 
 For more information on command-based programming, see the [official wpilib documentation.](https://docs.wpilib.org/en/stable/docs/software/commandbased/index.html)
 
