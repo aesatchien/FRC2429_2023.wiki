@@ -37,23 +37,7 @@ A command usually overrides several methods from the `commands2.commandBase` cla
 
 Each of these methods are useful for different tasks. For example, if we wrote a command to shoot a ball with flywheels, we could set the flywheel's desired speed in `initialize()`, aim the robot while `execute()` is being called, and have `isFinished()` return `True` if we're aimed at our target. Then, once we're aimed, the scheduler will call `end()`, which could push the ball into the flywheels.
 
-If you want to run one or two functions or methods as a command, you don't have to write an entire class. Instead, you can pass a lambda into the constructor of one of wpilib's preset command classes to create a `Command` object. This object can then be passed to any method that takes a `Command` as a parameter (e.g. methods that schedule commands):
-```python
-# create a simple command, saving it into my_simple_command
-my_simple_command = commmands2.InstantCommand(lambda: print("I don't need to write a whole class for one print statement!"))
-# schedule the command
-commands2.CommandScheduler.getInstance().schedule(my_simple_command)
-```
-As in the previous example, we can do this in one line:
-```python
-commands2.CommandScheduler.getInstance().schedule(commands2.InstantCommand(lambda: print("I don't need to write a whole class for one print statement!")))
-```
-wpilib provides several command classes that run your lambdas in different ways. For a full list, see the [robotpy documentation](https://robotpy.readthedocs.io/projects/commands-v2/en/stable/commands2.html). These are the more basic and versatile ones:
-- `InstantCommand`: Runs the lambda once
-- `RunCommand`: Runs the lambda until the command is interrupted
-- `StartEndCommand`: Takes two lambdas, runs the first one on initialization and the second one on ending.
-- `FunctionalCommand`: Takes four lambdas, one for each of the methods usually overriden when actually writing a function class. 
-After the lambdas, all these classes take a list of subsystems that they will require and take over.
+We have a command template that you should use when writing a new command. It's located in [robot/main/commands/\_command_template.py.](https://github.com/aesatchien/FRC2429_2023/tree/main/robot/commands/_command_template.py) Notice that a Drive subsystem is passed to its constructor. You should pass subsystems as parameters of the constructor, like in the template, and not access them as attributes of `robotcontainer`.
 
 For more information on command-based programming, see the [official wpilib documentation.](https://docs.wpilib.org/en/stable/docs/software/commandbased/index.html)
 
@@ -65,5 +49,5 @@ You may have noticed a big class called `robotcontainer`, which gets instantiate
 2. To construct all objects that need to be constructed, and bind all commands to their triggers on robot startup.
 In other words, it acts a like a constants file, but for objects and methods.
 
-| ℹ️  Note: The rule against accessing attributes holds for `robotcontainer`. We didn't follow this rule fully in 2023, but please follow it. |
+| ℹ️  Note: The rule against accessing attributes holds for `robotcontainer`. We didn't follow this rule fully in 2023, but you should. |
 |--------------------------------------------------------------------------------------------------------------------------------------------|
